@@ -42,7 +42,7 @@ Single-file demo site for **ERVIN CUTZ** (@ervincutz), a luxury barbershop on Rr
 
 - [ ] Confirm 4 retail product photos are acceptable (stock) or shoot the real products
 - [ ] Booking form is front-end only (WhatsApp deep link works; no backend needed)
-- [ ] Testimonials are placeholder copy — replace with real Google reviews if available
+- [x] Testimonials replaced with real Google reviews (michael naylor, Blin Bytyçi, Tobyn Packer; listing shows 4.9 ★ from 99 reviews)
 - [ ] `assets/ervin-brothers.png` (original, 1.9 MB) is no longer referenced — delete before deploy if you want a lighter upload
 
 ## Deploy
