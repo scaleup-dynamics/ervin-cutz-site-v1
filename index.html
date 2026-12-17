@@ -1,0 +1,2744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ERVIN CUTZ | Luxury Barbershop, Prishtina</title>
+  <meta name="theme-color" content="#080808" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2232%22%20fill%3D%22%23000%22%2F%3E%3Cpath%20d%3D%22M16%2011H49V21.5H28.5V26.5H44.5V37.5H28.5V42.5H49V53H16V11Z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M25.5%2022C25.5%2028%2028.2%2030.8%2034.2%2030.8C28.2%2030.8%2025.5%2033.6%2025.5%2039.6C25.5%2033.6%2022.8%2030.8%2016.8%2030.8C22.8%2030.8%2025.5%2028%2025.5%2022Z%22%20fill%3D%22%23000%22%2F%3E%3C%2Fsvg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ERVIN CUTZ" />
+  <meta property="og:title" content="ERVIN CUTZ | Luxury Barbershop, Prishtina" />
+  <meta property="og:description" content="Where every cut is a masterpiece. Skin fades, tapers and beard sculpting on Rruga Fehmi Agani. Open until 11 PM, every day." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="description" content="Where every cut is a masterpiece. Precision skin fades, sharp tapers, and tailored beard sculpting at Rruga Fehmi Agani, Prishtinë." />
+  <style>
+    :root {
+      --bg-obsidian: #080808;
+      --bg-charcoal: #111111;
+      --bg-graphite: #181818;
+      --bg-elevated: #1f1f1f;
+      --bg-glass: rgba(17, 17, 17, 0.72);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text-primary: #ffffff;
+      --text-secondary: #a3a3a3;
+      --text-muted: #737373;
+      --accent-green: #10b981;
+      --accent-red: #ef4444;
+      --accent-amber: #f59e0b;
+      --chrome-grad: linear-gradient(180deg, #ffffff 0%, #d4d4d8 52%, #71717a 100%);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-full: 999px;
+      --shadow-card: 0 20px 45px rgba(0, 0, 0, 0.45);
+      --shadow-glow: 0 0 36px rgba(255, 255, 255, 0.16);
+      --transition-smooth: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 10% 30%, rgba(255, 255, 255, 0.025) 0%, transparent 35%),
+        radial-gradient(circle at 90% 70%, rgba(255, 255, 255, 0.025) 0%, transparent 35%);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.edit-mode-active {
+      padding-bottom: 110px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(8, 8, 8, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #000000;
+      border: 1.5px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
+      transition: var(--transition-smooth);
+    }
+
+    .brand:hover .brand-logo {
+      border-color: #ffffff;
+      transform: scale(1.04);
+    }
+
+    .brand-title {
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: 0.1em;
+      line-height: 1.08;
+      display: block;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-secondary);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      padding: 4px;
+      border-radius: var(--radius-full);
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      transition: var(--transition-smooth);
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-tab.active {
+      background: #ffffff;
+      color: #080808;
+      font-weight: 800;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .owner-active-badge {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      text-transform: uppercase;
+    }
+
+    body.edit-mode-active .owner-active-badge {
+      display: inline-flex;
+    }
+
+    .lang-toggle {
+      display: flex;
+      background: var(--bg-graphite);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: var(--radius-full);
+      transition: var(--transition-smooth);
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: #080808;
+    }
+
+    .btn-header-book {
+      background: #ffffff;
+      color: #080808;
+      border: none;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 18px;
+      border-radius: var(--radius-full);
+      transition: var(--transition-smooth);
+      white-space: nowrap;
+    }
+
+    .btn-header-book:hover {
+      background: #e4e4e7;
+      transform: translateY(-1px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-graphite);
+      border: 1px solid var(--border-subtle);
+      color: #ffffff;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: rgba(10, 10, 10, 0.98);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 16px 20px 24px;
+      z-index: 999;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+      animation: slideDown 0.25s ease forwards;
+    }
+
+    /* Belt & braces: the drawer menu must never appear beside the desktop nav */
+    @media (min-width: 981px) {
+      .mobile-drawer { display: none !important; }
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mobile-nav-item {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      color: #ffffff;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mobile-nav-item.active {
+      background: #ffffff;
+      color: #080808;
+      border-color: #ffffff;
+    }
+
+    /* ================= VIEWS & TRANSITIONS ================= */
+    main {
+      flex: 1;
+      padding-top: 72px;
+    }
+
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .page-view.active {
+      display: block;
+      animation: pageFadeSlide 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageFadeSlide {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= COMMON UI ================= */
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4.2vw, 44px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+
+    .chrome-text {
+      background: var(--chrome-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-full);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 14px 28px;
+      transition: var(--transition-smooth);
+      border: 1px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #080808;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .btn-primary:hover {
+      background: #e4e4e7;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+      border-color: var(--border-strong);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* ================= VIEW 1: HOME ================= */
+    .hero {
+      padding: 88px 0 68px;
+      text-align: center;
+      position: relative;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #f4f4f5;
+      margin-bottom: 28px;
+      backdrop-filter: blur(10px);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 12px var(--accent-green);
+      animation: pulseGreen 2s infinite;
+    }
+
+    .status-dot.closed {
+      background: var(--accent-red);
+      box-shadow: 0 0 12px var(--accent-red);
+      animation: pulseRed 2s infinite;
+    }
+
+    @keyframes pulseGreen {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.65; }
+    }
+
+    @keyframes pulseRed {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.65; }
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 7.2vw, 76px);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      max-width: 860px;
+      margin: 0 auto 22px;
+    }
+
+    .hero-sub {
+      font-size: clamp(15px, 2vw, 18px);
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 52px;
+    }
+
+    .bio-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .bio-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition-smooth);
+      backdrop-filter: blur(12px);
+    }
+
+    .bio-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-3px);
+      background: rgba(28, 28, 28, 0.9);
+    }
+
+    .bio-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .bio-card strong {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .bio-card span {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Home Preview & Testimonials */
+    .home-section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .preview-card {
+      background: linear-gradient(160deg, #161616 0%, #0c0c0c 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      transition: var(--transition-smooth);
+    }
+
+    .preview-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-4px);
+    }
+
+    .preview-art {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-sm);
+      background: radial-gradient(circle at 50% 25%, #27272a 0%, #0f0f10 85%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tag-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .testimonial-card {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .stars {
+      color: #fbbf24;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+
+    .testimonial-card p {
+      font-size: 14px;
+      color: #e4e4e7;
+      line-height: 1.6;
+    }
+
+    .reviewer {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    /* ================= VIEW 2: LOOKBOOK ================= */
+    .page-header {
+      padding: 54px 0 36px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .filter-pill {
+      padding: 9px 18px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-charcoal);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      transition: var(--transition-smooth);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      color: #ffffff;
+    }
+
+    .filter-pill.active {
+      background: #ffffff;
+      color: #080808;
+      border-color: #ffffff;
+    }
+
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-bottom: 80px;
+    }
+
+    .look-card {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition-smooth);
+    }
+
+    .look-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .look-visual-916 {
+      aspect-ratio: 9 / 12;
+      background:
+        radial-gradient(circle at 50% 25%, #2e2e32 0%, #101012 72%, #080808 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .look-price-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #080808;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+    }
+
+    .look-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .look-body h3 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .look-body p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .btn-look-book {
+      width: 100%;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-look-book:hover {
+      background: #ffffff;
+      color: #080808;
+    }
+
+    /* ================= VIEW 3: SERVICES & BOOKING ================= */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 24px;
+      padding-bottom: 84px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .panel-head h2, .panel-head h3 {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .step-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: #080808;
+      background: #ffffff;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      margin-right: 8px;
+    }
+
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .service-card {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-graphite);
+      border: 1.5px solid var(--border-subtle);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+    }
+
+    .service-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .service-card.active {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .service-name-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .service-name-row strong {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .badge-pop {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: #ffffff;
+      color: #080808;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+    }
+
+    .service-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .service-price {
+      font-size: 22px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Inline edit controls inside service cards when Edit Mode is active */
+    .edit-controls {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(245, 158, 11, 0.45);
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    body.edit-mode-active .edit-controls {
+      display: flex;
+    }
+
+    .edit-input {
+      background: #0a0a0a;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #ffffff;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .btn-delete-srv {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #f87171;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 8px;
+    }
+
+    .btn-add-srv {
+      display: none;
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px dashed rgba(245, 158, 11, 0.6);
+      color: #fbbf24;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    body.edit-mode-active .btn-add-srv {
+      display: block;
+    }
+
+    .form-block {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-graphite);
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+      transition: var(--transition-smooth);
+    }
+
+    .form-input:focus {
+      border-color: #ffffff;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .slot-btn {
+      padding: 11px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-graphite);
+      border: 1px solid var(--border-subtle);
+      color: #e4e4e7;
+      font-size: 13px;
+      font-weight: 700;
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+
+    .slot-btn.active {
+      background: #ffffff;
+      color: #080808;
+      border-color: #ffffff;
+    }
+
+    .slot-btn.booked {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #f87171;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    body.edit-mode-active .slot-btn.booked {
+      cursor: pointer;
+    }
+
+    .edit-slot-hint {
+      display: none;
+      font-size: 11px;
+      color: #fbbf24;
+      margin-top: 8px;
+    }
+
+    body.edit-mode-active .edit-slot-hint {
+      display: block;
+    }
+
+    .summary-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .sum-row.total {
+      margin-bottom: 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .btn-wa-confirm {
+      width: 100%;
+      padding: 15px;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: #080808;
+      border: none;
+      font-size: 14px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-wa-confirm:hover {
+      background: #e4e4e7;
+      transform: translateY(-1px);
+    }
+
+    /* ================= VIEW 4: STUDIO & GROOMING ================= */
+    .retail-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+
+    .product-card {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: var(--transition-smooth);
+    }
+
+    .product-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-4px);
+    }
+
+    .product-visual {
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-sm);
+      background: radial-gradient(circle at 50% 35%, #27272a 0%, #101012 85%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .product-card p {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      padding-bottom: 84px;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 22px;
+    }
+
+    .hours-table td {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 14px;
+    }
+
+    .hours-table td:last-child {
+      text-align: right;
+      font-weight: 800;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: #060606;
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-brand {
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      font-size: 14px;
+    }
+
+    .footer-meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .footer-social a {
+      color: var(--text-secondary);
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: var(--transition-smooth);
+    }
+
+    .footer-social a:hover {
+      color: #ffffff;
+      border-bottom-color: var(--border-strong);
+    }
+
+    .owner-login-btn {
+      margin-top: 8px;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: #a3a3a3;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      transition: var(--transition-smooth);
+    }
+
+    .owner-login-btn:hover {
+      color: #ffffff;
+      border-color: var(--border-strong);
+    }
+
+    /* ================= PIN MODAL ================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(10px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: #121212;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-card h3 {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .modal-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .pin-input {
+      width: 100%;
+      text-align: center;
+      font-size: 26px;
+      letter-spacing: 0.4em;
+      font-weight: 900;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: #080808;
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .pin-error {
+      font-size: 12px;
+      color: #f87171;
+      min-height: 18px;
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* ================= OWNER EDIT TOOLBAR ================= */
+    .owner-toolbar {
+      display: none;
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1500;
+      width: calc(100% - 32px);
+      max-width: 960px;
+      background: rgba(18, 18, 18, 0.96);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    body.edit-mode-active .owner-toolbar {
+      display: flex;
+      animation: slideUpToolbar 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes slideUpToolbar {
+      from { opacity: 0; transform: translate(-50%, 24px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tb-btn {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #222222;
+      color: #ffffff;
+      transition: var(--transition-smooth);
+    }
+
+    .tb-btn:hover {
+      background: #333333;
+    }
+
+    .tb-btn.save {
+      background: #ffffff;
+      color: #080808;
+      border-color: #ffffff;
+    }
+
+    .tb-btn.amber {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #fbbf24;
+    }
+
+    .tb-btn.danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #f87171;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      top: 86px;
+      right: 20px;
+      z-index: 2500;
+      background: #ffffff;
+      color: #080808;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: var(--transition-smooth);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    
+    /* ================= VIEW: OUR STORY ================= */
+    .story-hero-card {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+      background: linear-gradient(160deg, #141414 0%, #0b0b0b 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      margin-bottom: 48px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .story-portrait-wrap {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #000000;
+      aspect-ratio: 4 / 3;
+    }
+
+    .story-portrait-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .story-copy h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+
+    .story-copy p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #e4e4e7;
+      margin-bottom: 24px;
+    }
+
+    .story-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      padding-bottom: 84px;
+    }
+
+    .pillar-card {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .pillar-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .pillar-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .look-visual-916 img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .look-visual-916.has-photo {
+      padding: 0;
+    }
+
+    @media (max-width: 980px) {
+      .story-hero-card { grid-template-columns: 1fr; padding: 24px; }
+      .story-pillars { grid-template-columns: 1fr; }
+    }
+
+    /* ================= RESPONSIVENESS ================= */
+    @media (max-width: 980px) {
+      .desktop-nav { display: none; }
+      .mobile-menu-btn { display: flex; }
+      .lookbook-grid { grid-template-columns: repeat(2, 1fr); }
+      .retail-grid { grid-template-columns: repeat(2, 1fr); }
+      .booking-grid, .studio-grid { grid-template-columns: 1fr; }
+      .preview-grid, .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .btn-header-book { display: none; }
+      .bio-actions-grid { grid-template-columns: 1fr; max-width: 340px; }
+      .preview-grid, .testimonials-grid, .lookbook-grid, .retail-grid { grid-template-columns: 1fr; }
+      .hero { padding: 62px 0 48px; }
+      .slots-grid { grid-template-columns: repeat(2, 1fr); }
+      .owner-toolbar { justify-content: center; text-align: center; }
+    }
+
+    /* ================= PATCH: mobile header, tap targets, a11y ================= */
+    .status-pill { max-width: 100%; text-align: left; }
+    .lang-btn { padding: 8px 11px; min-height: 32px; }
+    .edit-input { min-height: 40px; font-size: 16px; }
+    .btn-delete-srv, .tb-btn, .owner-login-btn { min-height: 40px; }
+    .modal-card textarea.form-input { width: 100%; text-align: left; resize: none; margin: 12px 0 16px; font-size: 16px; }
+    .slot-btn:disabled { cursor: not-allowed; }
+    .slot-btn.past { opacity: 0.38; text-decoration: line-through; cursor: not-allowed; }
+    body.edit-mode-active .slot-btn.past { cursor: pointer; }
+    :focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+    @media (max-width: 480px) {
+      .nav-inner.container { padding: 0 14px; gap: 8px; }
+      .brand { gap: 10px; }
+      .brand-sub { display: none; }
+      .nav-actions { gap: 6px; }
+      .owner-active-badge { font-size: 0; padding: 6px 9px; }
+      .owner-active-badge::before { content: "●"; font-size: 11px; }
+    }
+    @media (max-width: 400px) {
+      body.edit-mode-active .owner-active-badge { display: none; }
+    }
+    @media (max-width: 640px) {
+      body.edit-mode-active { padding-bottom: 250px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav-inner">
+      <div class="brand" onclick="navigateTo('home')" role="button" tabindex="0">
+        <div class="brand-logo">
+          <!-- Crisp Inline SVG Logo: Bold white block "E" with 4-point sparkle/star cutout inside pure black circular badge -->
+          <svg viewBox="0 0 64 64" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ervin Cutz Logo">
+            <circle cx="32" cy="32" r="32" fill="#000000"/>
+            <path d="M16 11H49V21.5H28.5V26.5H44.5V37.5H28.5V42.5H49V53H16V11Z" fill="#FFFFFF"/>
+            <path d="M25.5 22C25.5 28 28.2 30.8 34.2 30.8C28.2 30.8 25.5 33.6 25.5 39.6C25.5 33.6 22.8 30.8 16.8 30.8C22.8 30.8 25.5 28 25.5 22Z" fill="#000000"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">ERVIN CUTZ</span>
+          <span class="brand-sub">Prishtinë • Fehmi Agani</span>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <button class="nav-tab active" data-view="home" onclick="navigateTo('home')" data-i18n="nav_home">Home</button>
+        <button class="nav-tab" data-view="lookbook" onclick="navigateTo('lookbook')" data-i18n="nav_lookbook">Lookbook</button>
+        <button class="nav-tab" data-view="booking" onclick="navigateTo('booking')" data-i18n="nav_booking">Services &amp; Booking</button>
+        <button class="nav-tab" data-view="story" onclick="navigateTo('story')" data-i18n="nav_story">Our Story</button>
+        <button class="nav-tab" data-view="studio" onclick="navigateTo('studio')" data-i18n="nav_studio">Studio &amp; Grooming</button>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="owner-active-badge" data-i18n="edit_badge">● Edit Mode</span>
+        <div class="lang-toggle" role="group" aria-label="Language Switcher">
+          <button id="lang-sq" class="lang-btn" onclick="setLanguage('sq')">SQ</button>
+          <button id="lang-en" class="lang-btn active" onclick="setLanguage('en')">EN</button>
+        </div>
+        <button class="btn-header-book" onclick="navigateTo('booking')" data-i18n="cta_book_now">Book Now</button>
+        <button class="mobile-menu-btn" id="menu-btn" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU DRAWER -->
+  <div id="mobile-drawer" class="mobile-drawer">
+    <button class="mobile-nav-item active" data-view="home" onclick="navigateTo('home')" data-i18n="nav_home">Home</button>
+    <button class="mobile-nav-item" data-view="lookbook" onclick="navigateTo('lookbook')" data-i18n="nav_lookbook">Lookbook</button>
+    <button class="mobile-nav-item" data-view="booking" onclick="navigateTo('booking')" data-i18n="nav_booking">Services &amp; Booking</button>
+    <button class="mobile-nav-item" data-view="story" onclick="navigateTo('story')" data-i18n="nav_story">Our Story</button>
+    <button class="mobile-nav-item" data-view="studio" onclick="navigateTo('studio')" data-i18n="nav_studio">Studio &amp; Grooming</button>
+  </div>
+
+  <main>
+    <!-- ================= VIEW 1: HOME ================= -->
+    <section id="view-home" class="page-view active">
+      <div class="container">
+        <div class="hero">
+          <div class="status-pill" id="hero-status-pill">
+            <span class="status-dot" id="status-dot"></span>
+            <span id="status-pill-text">OPEN UNTIL 11:00 PM • FEHMI AGANI</span>
+          </div>
+
+          <h1 class="chrome-text" id="hero-headline" data-i18n="hero_title">Where every cut is a masterpiece.</h1>
+          <p class="hero-sub" id="hero-announcement" data-i18n="hero_sub">
+            Precision skin fades, sharp tapers, and tailored beard sculpting in the heart of Prishtina. Reserve your chair on WhatsApp in 20 seconds.
+          </p>
+
+          <div class="hero-ctas">
+            <button class="btn btn-primary" onclick="navigateTo('booking')">
+              <span data-i18n="hero_cta_1">Book Your Chair</span>
+              <span>&rarr;</span>
+            </button>
+            <button class="btn btn-secondary" onclick="navigateTo('lookbook')" data-i18n="hero_cta_2">
+              View Lookbook
+            </button>
+          </div>
+
+          <!-- Quick Link-in-Bio Action Cards -->
+          <div class="bio-actions-grid">
+            <a href="https://wa.me/38348118911" target="_blank" rel="noopener" class="bio-card">
+              <div class="bio-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+              </div>
+              <strong data-i18n="bio_wa">WhatsApp Direct</strong>
+              <span>+383 (0) 48 11 89 11</span>
+            </a>
+            <a href="https://maps.app.goo.gl/TSfUuTEMzBD6nFcy9" target="_blank" rel="noopener" class="bio-card">
+              <div class="bio-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <strong data-i18n="bio_maps">Google Maps</strong>
+              <span>Rruga Fehmi Agani</span>
+            </a>
+            <a href="https://www.instagram.com/ervincutz/" target="_blank" rel="noopener" class="bio-card">
+              <div class="bio-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+              </div>
+              <strong>Instagram</strong>
+              <span>@ervincutz</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Featured Cuts Preview -->
+        <div class="home-section reveal">
+          <div class="section-head-row">
+            <div>
+              <span class="eyebrow" data-i18n="home_feat_eyebrow">SIGNATURE WORK</span>
+              <h2 class="section-title" data-i18n="home_feat_title">Featured Cuts</h2>
+            </div>
+            <button class="btn btn-secondary" onclick="navigateTo('lookbook')" data-i18n="home_feat_cta">Explore All 6 Styles &rarr;</button>
+          </div>
+          <div class="preview-grid">
+            <div class="preview-card">
+              <div class="preview-art" style="padding:0;">
+                <span class="tag-pill" style="z-index:2;">Skin Fade</span>
+                <img src="images/4.jpg" alt="Zero-Gap Skin Fade" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" />
+              </div>
+              <h3 style="font-size:18px; margin-bottom:4px;">Zero-Gap Skin Fade</h3>
+              <p style="font-size:13px; color:var(--text-secondary);" data-i18n="prev_1">Blurry foil finish with razor-sharp hairline.</p>
+            </div>
+            <div class="preview-card">
+              <div class="preview-art" style="padding:0;">
+                <span class="tag-pill" style="z-index:2;">Taper &amp; Beard</span>
+                <img src="images/9.jpg" alt="Mid Fade and Beard Sculpt" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" />
+              </div>
+              <h3 style="font-size:18px; margin-bottom:4px;">Mid Fade + Beard Sculpt</h3>
+              <p style="font-size:13px; color:var(--text-secondary);" data-i18n="prev_2">Seamless blend with straight-razor beard lineup.</p>
+            </div>
+            <div class="preview-card">
+              <div class="preview-art" style="padding:0;">
+                <span class="tag-pill" style="z-index:2;">Textured Crop</span>
+                <img src="images/10.jpg" alt="Textured French Crop" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" />
+              </div>
+              <h3 style="font-size:18px; margin-bottom:4px;">Textured French Crop</h3>
+              <p style="font-size:13px; color:var(--text-secondary);" data-i18n="prev_3">Scissor texture on top with clean drop-fade sides.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Client Testimonials -->
+        <div class="home-section reveal">
+          <div class="section-head-row">
+            <div>
+              <span class="eyebrow" data-i18n="rev_eyebrow">PRISHTINA TRUST</span>
+              <h2 class="section-title" data-i18n="rev_title">What Clients Say</h2>
+            </div>
+            <a href="https://maps.app.goo.gl/TSfUuTEMzBD6nFcy9" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="rev_cta">Leave a 5-Star Review &rarr;</a>
+          </div>
+          <div class="testimonials-grid">
+            <div class="testimonial-card">
+              <div class="stars">★★★★★</div>
+              <p data-i18n="rev_1">"Cleanest skin fade in Prishtina. Always on time and the atmosphere on Fehmi Agani is unmatched."</p>
+              <div class="reviewer">— Ardit K., Prishtinë</div>
+            </div>
+            <div class="testimonial-card">
+              <div class="stars">★★★★★</div>
+              <p data-i18n="rev_2">"Open until 11 PM which is a lifesaver after work. Beard sculpt and fade are always 10/10."</p>
+              <div class="reviewer">— Gent M., Prishtinë</div>
+            </div>
+            <div class="testimonial-card">
+              <div class="stars">★★★★★</div>
+              <p data-i18n="rev_3">"Attention to detail is crazy. Best French crop and taper in the city, hands down."</p>
+              <div class="reviewer">— Dion B., Prishtinë</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 2: LOOKBOOK ================= -->
+    <section id="view-lookbook" class="page-view">
+      <div class="container">
+        <div class="page-header">
+          <span class="eyebrow" data-i18n="lb_eyebrow">PORTFOLIO • 9:16 VERTICAL</span>
+          <h1 class="section-title chrome-text" data-i18n="lb_title">Signature Lookbook</h1>
+          <div class="filter-bar">
+            <button class="filter-pill active" onclick="filterLookbook('all', this)" data-i18n="filter_all">All</button>
+            <button class="filter-pill" onclick="filterLookbook('skinfade', this)">Skin Fade</button>
+            <button class="filter-pill" onclick="filterLookbook('taper', this)">Taper &amp; Beard</button>
+            <button class="filter-pill" onclick="filterLookbook('crop', this)">Textured Crop</button>
+          </div>
+        </div>
+
+        <div class="lookbook-grid" id="lookbook-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 3: SERVICES & BOOKING ================= -->
+    <section id="view-booking" class="page-view">
+      <div class="container">
+        <div class="page-header">
+          <span class="eyebrow" data-i18n="bk_eyebrow">INSTANT RESERVATION</span>
+          <h1 class="section-title chrome-text" data-i18n="bk_title">Services &amp; Booking</h1>
+        </div>
+
+        <div class="booking-grid">
+          <!-- Step 1: Services -->
+          <div class="panel">
+            <div class="panel-head">
+              <h2><span class="step-badge">1</span><span data-i18n="step1_title">Select a Service</span></h2>
+              <span style="font-size:12px; color:var(--text-muted);" data-i18n="price_eur_note">EUR (€) Menu</span>
+            </div>
+            <div class="service-list" id="service-list"></div>
+            <button class="btn-add-srv" onclick="addNewService()" data-i18n="add_service">+ Add New Service</button>
+          </div>
+
+          <!-- Step 2 & 3: Date, Time & Client Info -->
+          <div class="panel">
+            <div class="panel-head">
+              <h3><span class="step-badge">2</span><span data-i18n="step2_title">Pick Date &amp; Time</span></h3>
+            </div>
+
+            <div class="form-block">
+              <label class="form-label" for="booking-date" data-i18n="label_date">Preferred Date</label>
+              <input type="date" id="booking-date" class="form-input" onchange="onDateChange()" />
+            </div>
+
+            <div class="form-block">
+              <label class="form-label" data-i18n="label_time">Available Time Slots</label>
+              <div class="slots-grid" id="slots-grid"></div>
+              <div class="edit-slot-hint" data-i18n="slot_hint">Owner Mode: Click any slot to toggle Available / Booked.</div>
+            </div>
+
+            <div class="panel-head" style="margin-top:24px; margin-bottom:14px;">
+              <h3><span class="step-badge">3</span><span data-i18n="step3_title">Your Details</span></h3>
+            </div>
+
+            <div class="form-block">
+              <label class="form-label" for="client-name" data-i18n="label_name">Your Name</label>
+              <input type="text" id="client-name" class="form-input" placeholder="e.g. Ardit / Gent" data-i18n-ph="ph_name" autocomplete="name" maxlength="40" />
+            </div>
+
+            <div class="summary-card">
+              <div class="sum-row">
+                <span style="color:var(--text-secondary);" data-i18n="sum_service">Service:</span>
+                <strong id="sum-service-name">—</strong>
+              </div>
+              <div class="sum-row">
+                <span style="color:var(--text-secondary);" data-i18n="sum_datetime">Date &amp; Time:</span>
+                <strong id="sum-datetime">—</strong>
+              </div>
+              <div class="sum-row total">
+                <span data-i18n="sum_total">Total:</span>
+                <span id="sum-price">€0</span>
+              </div>
+            </div>
+
+            <button class="btn-wa-confirm" onclick="confirmViaWhatsApp()">
+              <span data-i18n="btn_wa_confirm">Confirm via WhatsApp</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW: OUR STORY ================= -->
+    <section id="view-story" class="page-view">
+      <div class="container">
+        <div class="page-header">
+          <span class="eyebrow" data-i18n="story_eyebrow">OUR STORY</span>
+          <h1 class="section-title chrome-text" data-i18n="story_page_title">Meet the Brothers Behind ERVIN CUTZ</h1>
+        </div>
+
+        <div class="story-hero-card">
+          <div class="story-portrait-wrap">
+            <img src="assets/ervin-brothers.jpg" alt="The brothers behind ERVIN CUTZ standing together in their Prishtina barbershop" width="1400" height="1120" loading="lazy" />
+          </div>
+          <div class="story-copy">
+            <span class="eyebrow" data-i18n="story_badge">PRISHTINË • FEHMI AGANI</span>
+            <h2 class="chrome-text" style="font-size:clamp(24px,3.2vw,36px); font-weight:900; line-height:1.1; margin-bottom:16px;" data-i18n="story_headline">MEET THE BROTHERS BEHIND ERVIN CUTZ</h2>
+            <p data-i18n="story_body">
+              "Built on passion, precision, and a shared love for barbering. ERVIN CUTZ brings together clean techniques, attention to detail, and a personal approach to every client."
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:12px;">
+              <button class="btn btn-primary" onclick="navigateTo('booking')" data-i18n="story_cta_book">Book Your Chair &rarr;</button>
+              <button class="btn btn-secondary" onclick="navigateTo('lookbook')" data-i18n="story_cta_lookbook">Explore Lookbook</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-pillars">
+          <div class="pillar-card">
+            <span class="eyebrow">01</span>
+            <h3 data-i18n="pillar_1_t">Precision First</h3>
+            <p data-i18n="pillar_1_d">Every fade, taper, and beard contour is finished cleanly with sharp lines and consistent symmetry.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="eyebrow">02</span>
+            <h3 data-i18n="pillar_2_t">Brotherhood &amp; Trust</h3>
+            <p data-i18n="pillar_2_d">A personal, welcoming chair experience on Rruga Fehmi Agani where clients feel at home every visit.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="eyebrow">03</span>
+            <h3 data-i18n="pillar_3_t">Late-Night Convenience</h3>
+            <p data-i18n="pillar_3_d">Open Monday through Sunday until 11:00 PM so you can stay fresh around work, university, and plans.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 4: STUDIO & GROOMING ================= -->
+    <section id="view-studio" class="page-view">
+      <div class="container">
+        <div class="page-header">
+          <span class="eyebrow" data-i18n="st_eyebrow">IN-STUDIO RETAIL &amp; INFO</span>
+          <h1 class="section-title chrome-text" data-i18n="st_title">Studio &amp; Grooming</h1>
+        </div>
+
+        <div class="retail-grid" id="retail-grid"></div>
+
+        <div class="studio-grid">
+          <div class="panel">
+            <span class="eyebrow" data-i18n="loc_eyebrow">THE LOCATION</span>
+            <h2 style="font-size:26px; font-weight:900; margin-bottom:10px;">Rruga Fehmi Agani, Prishtinë</h2>
+            <p style="font-size:14px; color:var(--text-secondary); margin-bottom:16px;" data-i18n="loc_desc">
+              Right in the heart of Prishtina. Drop in after work, university, or before heading out for the night.
+            </p>
+            <table class="hours-table">
+              <tr>
+                <td style="color:var(--text-secondary);" data-i18n="hours_days">Monday – Sunday</td>
+                <td id="studio-hours-text">Open until 11:00 PM</td>
+              </tr>
+              <tr>
+                <td style="color:var(--text-secondary);" data-i18n="lbl_phone">WhatsApp / Phone</td>
+                <td>+383 (0) 48 11 89 11</td>
+              </tr>
+              <tr>
+                <td style="color:var(--text-secondary);">Instagram</td>
+                <td>@ervincutz</td>
+              </tr>
+            </table>
+            <a href="https://maps.app.goo.gl/TSfUuTEMzBD6nFcy9" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="loc_btn">Open in Google Maps &rarr;</a>
+          </div>
+
+          <div class="panel" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <span class="eyebrow" data-i18n="reviews_eyebrow">GOOGLE REVIEWS</span>
+              <div class="stars" style="font-size:22px; margin-bottom:10px;">★★★★★</div>
+              <h2 style="font-size:24px; font-weight:900; margin-bottom:10px;" data-i18n="review_card_title">Leave a 5-Star Google Review</h2>
+              <p style="font-size:14px; color:var(--text-secondary); margin-bottom:24px;" data-i18n="review_card_desc">
+                Loved your fresh fade? Help others in Prishtina discover ERVIN CUTZ with a quick review on Google Maps.
+              </p>
+            </div>
+            <a href="https://maps.app.goo.gl/TSfUuTEMzBD6nFcy9" target="_blank" rel="noopener" class="btn btn-secondary" style="width:100%;" data-i18n="review_card_btn">
+              Rate Us on Google Maps &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">ERVIN CUTZ SH.P.K.</div>
+      <div class="footer-meta">Rruga Fehmi Agani, Prishtinë, Kosovo • +383 (0) 48 11 89 11 • @ervincutz</div>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/ervincutz/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/p/Ervin-Cutz-61559550350784/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://maps.app.goo.gl/TSfUuTEMzBD6nFcy9" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+      <button class="owner-login-btn" onclick="openOwnerModal()" data-i18n="owner_login">Owner Login</button>
+    </div>
+  </footer>
+
+  <!-- PIN LOGIN MODAL -->
+  <div id="pin-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 data-i18n="modal_title">Owner Edit Mode</h3>
+      <p><span data-i18n="modal_desc">Enter your 4-digit PIN to edit services, prices, hours, and slots live.</span><br><span style="color:#fbbf24; font-weight:700;" data-i18n="demo_pin">Demo PIN: 1234</span></p>
+      <input type="password" id="pin-input" class="pin-input" autocomplete="off" maxlength="4" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter') verifyPin()" />
+      <div class="pin-error" id="pin-error"></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" style="padding:11px;" onclick="closeOwnerModal()" data-i18n="cancel">Cancel</button>
+        <button class="btn btn-primary" style="padding:11px;" onclick="verifyPin()" data-i18n="unlock">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEXT EDIT MODAL (replaces prompt()) -->
+  <div id="ask-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ask-title">
+    <div class="modal-card">
+      <h3 id="ask-title"></h3>
+      <textarea id="ask-input" class="form-input" rows="3" maxlength="200"></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" style="padding:11px;" onclick="closeAsk()" data-i18n="cancel">Cancel</button>
+        <button class="btn btn-primary" style="padding:11px;" onclick="submitAsk()" data-i18n="save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM MODAL (replaces confirm()) -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-text">
+    <div class="modal-card">
+      <p id="confirm-text" style="font-size:15px; color:#ffffff; margin-bottom:20px;"></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" style="padding:11px;" onclick="closeConfirm()" data-i18n="cancel">Cancel</button>
+        <button class="btn btn-primary" style="padding:11px;" onclick="submitConfirm()" data-i18n="reset_btn">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING OWNER EDIT TOOLBAR -->
+  <div class="owner-toolbar" id="owner-toolbar">
+    <div class="toolbar-group">
+      <span style="color:#fbbf24; font-weight:900; font-size:12px; letter-spacing:0.06em;" data-i18n="owner_cms">✎ OWNER CMS</span>
+      <button class="tb-btn amber" onclick="toggleShopStatus()" id="tb-status-btn" data-i18n="tb_toggle">Toggle Open/Closed</button>
+      <button class="tb-btn" onclick="promptEditHours()" data-i18n="tb_hours">Edit Hours</button>
+      <button class="tb-btn" onclick="promptEditAnnouncement()" data-i18n="tb_hero">Edit Hero Text</button>
+    </div>
+    <div class="toolbar-group">
+      <button class="tb-btn danger" onclick="resetDefaults()" data-i18n="tb_reset">Reset Demo Defaults</button>
+      <button class="tb-btn save" onclick="exitEditMode()" data-i18n="tb_save">Save &amp; Exit Edit Mode</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Saved</div>
+
+  <script>
+    /* ================= DEFAULT STATE & PERSISTENCE ================= */
+    const STORAGE_KEY = 'ervincutz_cms_v1';
+    const LANG_KEY = 'ervincutz_lang';
+    const DEFAULT_SLOTS = ['12:00', '14:00', '16:30', '18:00', '20:00', '21:30'];
+
+    const DEFAULT_STATE = {
+      isOpen: true,
+      hoursText: '',
+      heroAnnouncement: '',
+      bookedSlots: ['18:00'],
+      services: [
+        {
+          id: 'srv-1',
+          name: 'Signature Skin Fade',
+          price: 10,
+          popular: true,
+          descEn: 'Blurry high, mid, or low skin fade with foil finish & razor neck shave • 35 min',
+          descSq: 'Skin fade i pastër high, mid ose low me foil & rruajtje qafe • 35 min'
+        },
+        {
+          id: 'srv-2',
+          name: 'Fade + Beard Sculpt',
+          price: 15,
+          popular: false,
+          descEn: 'Full fade haircut paired with straight-razor beard lineup & oil • 50 min',
+          descSq: 'Qethje fade e kombinuar me konturim mjekre me brisk & vaj • 50 min'
+        },
+        {
+          id: 'srv-3',
+          name: 'Scissor Crop & Taper',
+          price: 12,
+          popular: false,
+          descEn: 'Detailed scissor texture, fringe styling & clean nape taper • 40 min',
+          descSq: 'Punim me gërshërë, stilim dhe taper i pastër • 40 min'
+        },
+        {
+          id: 'srv-4',
+          name: 'Beard Lineup & Trim',
+          price: 7,
+          popular: false,
+          descEn: 'Sharp straight-razor cheek & neck contours with nourishing oil • 20 min',
+          descSq: 'Vija të mprehta me brisk në faqe & qafë me vaj mjekre • 20 min'
+        },
+        {
+          id: 'srv-5',
+          name: 'The VIP Masterpiece',
+          price: 20,
+          popular: false,
+          descEn: 'Full cut, beard sculpt, wash, matte clay finish & brow clean-up • 60 min',
+          descSq: 'Qethje, mjekër, larje, clay stilimi & rregullim vetullash • 60 min'
+        }
+      ]
+    };
+
+    const LOOKBOOK_ITEMS = [
+      { title: 'Zero-Gap Skin Fade', cat: 'skinfade', tag: 'Skin Fade', serviceId: 'srv-1', serviceName: 'Signature Skin Fade', price: 10, img: 'images/1.jpg', descEn: 'Blurry foil transition with razor-sharp temple lineup.', descSq: 'Tranzicion i pastër skin fade me kontura precize.' },
+      { title: 'Mid Fade + Beard Sculpt', cat: 'taper', tag: 'Taper & Beard', serviceId: 'srv-2', serviceName: 'Fade + Beard Sculpt', price: 15, img: 'images/6.jpg', descEn: 'Seamless sideburn blend paired with sculpted beard lines.', descSq: 'Fade i mesëm i kombinuar me formësim mjekre.' },
+      { title: 'Textured French Crop', cat: 'crop', tag: 'Textured Crop', serviceId: 'srv-3', serviceName: 'Scissor Crop & Taper', price: 12, img: 'images/5.jpg', descEn: 'Point-cut scissor texture with clean low drop-fade sides.', descSq: 'Teksturë me gërshërë lart dhe low drop fade anash.' },
+      { title: 'Low Drop Fade', cat: 'skinfade', tag: 'Skin Fade', serviceId: 'srv-1', serviceName: 'Signature Skin Fade', price: 10, img: 'images/3.jpg', descEn: 'Curved drop behind the ear keeping natural volume.', descSq: 'Drop fade i ulët që ruan volumin natyral.' },
+      { title: 'Curly Top Taper', cat: 'taper', tag: 'Taper & Beard', serviceId: 'srv-3', serviceName: 'Scissor Crop & Taper', price: 12, img: 'images/8.jpg', descEn: 'Crisp temple & nape taper tailored for natural curls.', descSq: 'Taper i pastër i përshtatur për flokë kaçurrela.' },
+      { title: 'The VIP Masterpiece', cat: 'taper', tag: 'VIP Session', serviceId: 'srv-5', serviceName: 'The VIP Masterpiece', price: 20, img: 'images/7.jpg', descEn: 'Full cut, beard sculpt, wash & matte clay finish.', descSq: 'Qethje, mjekër, larje & stilim me clay.' }
+    ];
+
+    const RETAIL_PRODUCTS = [
+      { name: 'Matte Texture Clay', img: 'https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=600', descEn: 'Strong reworkable hold with zero shine.', descSq: 'Mbajtje e fortë pa shkëlqim.' },
+      { name: 'Sea Salt Spray', img: 'https://images.pexels.com/photos/3993456/pexels-photo-3993456.jpeg?auto=compress&cs=tinysrgb&w=600', descEn: 'Lightweight volume and natural matte texture.', descSq: 'Volum i lehtë dhe teksturë natyrale.' },
+      { name: 'Strong Hold Pomade', img: 'https://images.pexels.com/photos/3992874/pexels-photo-3992874.jpeg?auto=compress&cs=tinysrgb&w=600', descEn: 'Clean structured finish that lasts all night.', descSq: 'Stilim i pastër që zgjat gjithë natën.' },
+      { name: 'Beard Oil', img: 'https://images.pexels.com/photos/4041392/pexels-photo-4041392.jpeg?auto=compress&cs=tinysrgb&w=600', descEn: 'Softens beard hair and hydrates the skin beneath.', descSq: 'Zbut mjekrën dhe hidraton lëkurën.' }
+    ];
+
+    const I18N = {
+      en: {
+        nav_home: 'Home',
+        nav_lookbook: 'Lookbook',
+        nav_booking: 'Services & Booking',
+        nav_story: 'Our Story',
+        nav_studio: 'Studio & Grooming',
+        story_eyebrow: 'OUR STORY',
+        story_page_title: 'Meet the Brothers Behind ERVIN CUTZ',
+        story_badge: 'PRISHTINË • FEHMI AGANI',
+        story_headline: 'MEET THE BROTHERS BEHIND ERVIN CUTZ',
+        story_body: '"Built on passion, precision, and a shared love for barbering. ERVIN CUTZ brings together clean techniques, attention to detail, and a personal approach to every client."',
+        story_cta_book: 'Book Your Chair →',
+        story_cta_lookbook: 'Explore Lookbook',
+        pillar_1_t: 'Precision First',
+        pillar_1_d: 'Every fade, taper, and beard contour is finished cleanly with sharp lines and consistent symmetry.',
+        pillar_2_t: 'Brotherhood & Trust',
+        pillar_2_d: 'A personal, welcoming chair experience on Rruga Fehmi Agani where clients feel at home every visit.',
+        pillar_3_t: 'Late-Night Convenience',
+        pillar_3_d: 'Open Monday through Sunday until 11:00 PM so you can stay fresh around work, university, and plans.',
+        cta_book_now: 'Book Now',
+        hero_title: 'Where every cut is a masterpiece.',
+        hero_sub: 'Precision skin fades, sharp tapers, and tailored beard sculpting in the heart of Prishtina. Reserve your chair on WhatsApp in 20 seconds.',
+        hero_cta_1: 'Book Your Chair',
+        hero_cta_2: 'View Lookbook',
+        bio_maps: 'Google Maps',
+        home_feat_eyebrow: 'SIGNATURE WORK',
+        home_feat_title: 'Featured Cuts',
+        home_feat_cta: 'Explore All 6 Styles →',
+        prev_1: 'Blurry foil finish with razor-sharp hairline.',
+        prev_2: 'Seamless blend with straight-razor beard lineup.',
+        prev_3: 'Scissor texture on top with clean drop-fade sides.',
+        rev_eyebrow: 'PRISHTINA TRUST',
+        rev_title: 'What Clients Say',
+        rev_cta: 'Leave a 5-Star Review →',
+        rev_1: '"Cleanest skin fade in Prishtina. Always on time and the atmosphere on Fehmi Agani is unmatched."',
+        rev_2: '"Open until 11 PM which is a lifesaver after work. Beard sculpt and fade are always 10/10."',
+        rev_3: '"Attention to detail is crazy. Best French crop and taper in the city, hands down."',
+        lb_eyebrow: 'PORTFOLIO • 9:16 VERTICAL',
+        lb_title: 'Signature Lookbook',
+        filter_all: 'All',
+        book_this_style: 'Book This Style',
+        bk_eyebrow: 'INSTANT RESERVATION',
+        bk_title: 'Services & Booking',
+        step1_title: 'Select a Service',
+        price_eur_note: 'EUR (€) Menu',
+        step2_title: 'Pick Date & Time',
+        label_date: 'Preferred Date',
+        label_time: 'Available Time Slots',
+        step3_title: 'Your Details',
+        label_name: 'Your Name',
+        sum_service: 'Service:',
+        sum_datetime: 'Date & Time:',
+        sum_total: 'Total:',
+        btn_wa_confirm: 'Confirm via WhatsApp',
+        st_eyebrow: 'IN-STUDIO RETAIL & INFO',
+        st_title: 'Studio & Grooming',
+        inquire_wa: 'Inquire on WhatsApp',
+        loc_eyebrow: 'THE LOCATION',
+        loc_desc: 'Right in the heart of Prishtina. Drop in after work, university, or before heading out for the night.',
+        hours_days: 'Monday – Sunday',
+        loc_btn: 'Open in Google Maps →',
+        review_card_title: 'Leave a 5-Star Google Review',
+        review_card_desc: 'Loved your fresh fade? Help others in Prishtina discover ERVIN CUTZ with a quick review on Google Maps.',
+        review_card_btn: 'Rate Us on Google Maps →',
+        status_open: 'OPEN UNTIL 11:00 PM • FEHMI AGANI',
+        status_closed: 'FULLY BOOKED / CLOSED TODAY',
+        popular_badge: 'Popular',
+        bio_wa: 'WhatsApp Direct',
+        reviews_eyebrow: 'GOOGLE REVIEWS',
+        lbl_phone: 'WhatsApp / Phone',
+        hours_default: 'Open until 11:00 PM',
+        ph_name: 'e.g. Ardit / Gent',
+        edit_badge: '● Edit Mode',
+        owner_login: 'Owner Login',
+        owner_cms: '✎ OWNER CMS',
+        tb_toggle: 'Toggle Open/Closed',
+        tb_hours: 'Edit Hours',
+        tb_hero: 'Edit Hero Text',
+        tb_reset: 'Reset Demo Defaults',
+        tb_save: 'Save & Exit Edit Mode',
+        modal_title: 'Owner Edit Mode',
+        modal_desc: 'Enter your 4-digit PIN to edit services, prices, hours, and slots live.',
+        demo_pin: 'Demo PIN: 1234',
+        cancel: 'Cancel',
+        unlock: 'Unlock',
+        save: 'Save',
+        pin_wrong: 'Incorrect PIN. Try 1234.',
+        add_service: '+ Add New Service',
+        slot_hint: 'Owner Mode: Click any slot to toggle Available / Booked.',
+        delete: 'Delete',
+        new_service: 'New Custom Service',
+        new_service_desc: 'Custom grooming session • 30 min',
+        ask_hours_title: 'Edit opening hours text',
+        ask_hero_title: 'Edit hero text (leave blank for default)',
+        reset_confirm: 'Reset all services, hours, status, and slots to demo defaults?',
+        reset_btn: 'Reset',
+        toast_unlocked: 'Owner Edit Mode unlocked',
+        toast_saved_all: 'All changes saved & published',
+        toast_open: 'Status: Open',
+        toast_closed: 'Status: Closed',
+        toast_hours: 'Opening hours updated',
+        toast_hero: 'Hero text updated',
+        toast_defaults: 'Demo defaults restored',
+        toast_service_updated: 'Service updated',
+        toast_service_added: 'New service added',
+        toast_service_removed: 'Service removed',
+        toast_keep_one: 'Keep at least one service',
+        toast_slot: 'Slot {slot} updated',
+        toast_need_name: 'Please enter your name',
+        toast_no_slots: 'No free slots. Pick another day.'
+      },
+      sq: {
+        nav_home: 'Ballina',
+        nav_lookbook: 'Modelet',
+        nav_booking: 'Shërbimet & Terminet',
+        nav_story: 'Historia Jonë',
+        nav_studio: 'Studio & Produkte',
+        story_eyebrow: 'HISTORIA JONË',
+        story_page_title: 'Njihuni me Vëllezërit Pas ERVIN CUTZ',
+        story_badge: 'PRISHTINË • FEHMI AGANI',
+        story_headline: 'NJIHUNI ME VËLLEZËRIT PAS ERVIN CUTZ',
+        story_body: '"Ndërtuar mbi pasion, precizion dhe dashuri të përbashkët për berberinë. ERVIN CUTZ bashkon teknikat e pastra, vëmendjen ndaj detajeve dhe qasjen personale për çdo klient."',
+        story_cta_book: 'Rezervo Karrigen →',
+        story_cta_lookbook: 'Shiko Modelet',
+        pillar_1_t: 'Precizion në Çdo Detaj',
+        pillar_1_d: 'Çdo fade, taper dhe kontur mjekre punohet me vija të mprehta dhe simetri të pastër.',
+        pillar_2_t: 'Vëllazëri & Besim',
+        pillar_2_d: 'Një eksperiencë personale dhe mikpritëse në Rrugën Fehmi Agani ku çdo klient ndihet si në shtëpi.',
+        pillar_3_t: 'Orar i Zgjatur deri 23:00',
+        pillar_3_d: 'Hapur nga e Hëna deri të Dielën deri në 23:00 për lehtësi pas punës dhe fakultetit.',
+        cta_book_now: 'Rezervo Tani',
+        hero_title: 'Çdo qethje është një kryevepër.',
+        hero_sub: 'Skin fade preciz, taper modern dhe stilim mjekre në zemër të Prishtinës. Rezervo karrigen në WhatsApp për 20 sekonda.',
+        hero_cta_1: 'Rezervo Karrigen',
+        hero_cta_2: 'Shiko Modelet',
+        bio_maps: 'Google Maps',
+        home_feat_eyebrow: 'PUNIMET TONA',
+        home_feat_title: 'Modelet e Përzgjedhura',
+        home_feat_cta: 'Shiko Të Gjitha 6 Stilet →',
+        prev_1: 'Tranzicion i pastër foil me kontura precize.',
+        prev_2: 'Kombinim perfekt me formësim mjekre me brisk.',
+        prev_3: 'Teksturë me gërshërë lart dhe drop fade anash.',
+        rev_eyebrow: 'BESIMI NË PRISHTINË',
+        rev_title: 'Çfarë Thonë Klientët',
+        rev_cta: 'Lëre Një Vlerësim 5 Yje →',
+        rev_1: '"Skin fade më i pastër në Prishtinë. Gjithmonë korrekt dhe atmosfera në Fehmi Agani është super."',
+        rev_2: '"Hapur deri në 23:00 që është shpëtim pas punës. Mjekra dhe qethja gjithmonë 10/10."',
+        rev_3: '"Detajet janë nivel tjetër. French crop dhe taper më i mirë në qytet."',
+        lb_eyebrow: 'PORTFOLIO • 9:16 VERTIKAL',
+        lb_title: 'Lookbook',
+        filter_all: 'Të Gjitha',
+        book_this_style: 'Rezervo Këtë Stil',
+        bk_eyebrow: 'REZERVIM I SHPEJTË',
+        bk_title: 'Shërbimet & Terminet',
+        step1_title: 'Zgjidh Shërbimin',
+        price_eur_note: 'Çmimet në EUR (€)',
+        step2_title: 'Zgjidh Datën & Orën',
+        label_date: 'Data e Preferuar',
+        label_time: 'Oraret e Lira',
+        step3_title: 'Të Dhënat Tuaja',
+        label_name: 'Emri Juaj',
+        sum_service: 'Shërbimi:',
+        sum_datetime: 'Data & Ora:',
+        sum_total: 'Totali:',
+        btn_wa_confirm: 'Konfirmo në WhatsApp',
+        st_eyebrow: 'PRODUKTE NË STUDIO',
+        st_title: 'Studio & Produkte',
+        inquire_wa: 'Pyet në WhatsApp',
+        loc_eyebrow: 'LOKACIONI',
+        loc_desc: 'Në qendër të Prishtinës. E lehtë për t’u ndalur pas punës, fakultetit ose para mbrëmjes.',
+        hours_days: 'E Hënë – E Diel',
+        loc_btn: 'Hap në Google Maps →',
+        review_card_title: 'Lëre Një Vlerësim 5 Yje në Google',
+        review_card_desc: 'Të pëlqeu qethja? Ndihmo të tjerët në Prishtinë ta zbulojnë ERVIN CUTZ me një vlerësim të shpejtë.',
+        review_card_btn: 'Vlerëso në Google Maps →',
+        status_open: 'HAPUR DERI NË 23:00 • FEHMI AGANI',
+        status_closed: 'PLOT / MBYLLUR SOT',
+        popular_badge: 'Popullor',
+        bio_wa: 'WhatsApp Direkt',
+        reviews_eyebrow: 'VLERËSIMET NË GOOGLE',
+        lbl_phone: 'WhatsApp / Telefon',
+        hours_default: 'Hapur deri në 23:00',
+        ph_name: 'p.sh. Ardit',
+        edit_badge: '● Modifikim',
+        owner_login: 'Hyrja e Pronarit',
+        owner_cms: '✎ PANELI I PRONARIT',
+        tb_toggle: 'Hapur / Mbyllur',
+        tb_hours: 'Ndrysho Orarin',
+        tb_hero: 'Ndrysho Tekstin',
+        tb_reset: 'Rikthe Fillimin',
+        tb_save: 'Ruaj & Dil',
+        modal_title: 'Modaliteti i Pronarit',
+        modal_desc: 'Shkruaj PIN-in me 4 shifra për të ndryshuar shërbimet, çmimet, orarin dhe terminet drejtpërdrejt.',
+        demo_pin: 'PIN Demo: 1234',
+        cancel: 'Anulo',
+        unlock: 'Hap',
+        save: 'Ruaj',
+        pin_wrong: 'PIN i gabuar. Provo 1234.',
+        add_service: '+ Shto Shërbim të Ri',
+        slot_hint: 'Modaliteti Pronar: Kliko një orar për ta ndryshuar Lirë / Zënë.',
+        delete: 'Fshij',
+        new_service: 'Shërbim i Ri',
+        new_service_desc: 'Shërbim i personalizuar • 30 min',
+        ask_hours_title: 'Ndrysho tekstin e orarit',
+        ask_hero_title: 'Ndrysho tekstin kryesor (bosh = standard)',
+        reset_confirm: 'Të rikthehen shërbimet, orari, statusi dhe terminet në gjendjen fillestare?',
+        reset_btn: 'Rikthe',
+        toast_unlocked: 'Modaliteti i pronarit u hap',
+        toast_saved_all: 'Ndryshimet u ruajtën dhe u publikuan',
+        toast_open: 'Statusi: Hapur',
+        toast_closed: 'Statusi: Mbyllur',
+        toast_hours: 'Orari u ndryshua',
+        toast_hero: 'Teksti u ndryshua',
+        toast_defaults: 'U rikthyen vlerat fillestare',
+        toast_service_updated: 'Shërbimi u ndryshua',
+        toast_service_added: 'Shërbimi i ri u shtua',
+        toast_service_removed: 'Shërbimi u fshi',
+        toast_keep_one: 'Duhet të mbetet të paktën një shërbim',
+        toast_slot: 'Orari {slot} u ndryshua',
+        toast_need_name: 'Shkruaj emrin tënd',
+        toast_no_slots: 'Nuk ka orare të lira. Zgjidh një ditë tjetër.'
+      }
+    };
+
+    let state = loadState();
+    let currentLang = 'en';
+    let currentFilter = 'all';
+    let selectedServiceId = state.services[0]?.id || null;
+    let selectedTime = DEFAULT_SLOTS.find(s => !state.bookedSlots.includes(s)) || DEFAULT_SLOTS[0];
+    let isEditMode = false;
+
+    function loadState() {
+      const fresh = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+          const merged = { ...fresh, ...saved };
+          if (!Array.isArray(merged.services) || !merged.services.length) merged.services = fresh.services;
+          if (!Array.isArray(merged.bookedSlots)) merged.bookedSlots = fresh.bookedSlots;
+          if (merged.hoursText === 'Open until 11:00 PM') merged.hoursText = '';
+          return merged;
+        }
+      } catch (e) {}
+      return fresh;
+    }
+
+    function saveState(msg = 'Changes saved') {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      showToast(msg);
+    }
+
+    function showToast(text) {
+      const el = document.getElementById('toast');
+      el.textContent = text;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    /* ================= HELPERS ================= */
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+    }
+
+    function selectedDate() {
+      return document.getElementById('booking-date').value || getToday();
+    }
+
+    function isPastSlot(slot, dateStr) {
+      if (dateStr !== getToday()) return false;
+      const [h, m] = slot.split(':').map(Number);
+      const now = new Date();
+      return h * 60 + m <= now.getHours() * 60 + now.getMinutes();
+    }
+
+    function isSlotUnavailable(slot, dateStr) {
+      return state.bookedSlots.includes(slot) || isPastSlot(slot, dateStr);
+    }
+
+    function ensureValidTime() {
+      const d = selectedDate();
+      if (selectedTime && !isSlotUnavailable(selectedTime, d)) return;
+      selectedTime = DEFAULT_SLOTS.find(s => !isSlotUnavailable(s, d)) || null;
+    }
+
+    function formatDate(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString(currentLang === 'sq' ? 'sq-AL' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+    }
+
+    function onDateChange() {
+      const el = document.getElementById('booking-date');
+      if (!el.value || el.value < getToday()) el.value = getToday();
+      ensureValidTime();
+      renderSlots();
+      updateBookingSummary();
+    }
+
+    /* In-page dialogs (prompt/confirm can be blocked inside in-app browsers) */
+    let askCb = null, askAllowEmpty = false, confirmCb = null;
+
+    function askText(opts) {
+      askCb = opts.onSave;
+      askAllowEmpty = !!opts.allowEmpty;
+      document.getElementById('ask-title').textContent = opts.title;
+      const el = document.getElementById('ask-input');
+      el.value = opts.value || '';
+      document.getElementById('ask-modal').classList.add('open');
+      setTimeout(() => { el.focus(); el.select(); }, 80);
+    }
+
+    function closeAsk() {
+      document.getElementById('ask-modal').classList.remove('open');
+      askCb = null;
+    }
+
+    function submitAsk() {
+      const v = document.getElementById('ask-input').value.trim();
+      if (!v && !askAllowEmpty) return;
+      const cb = askCb;
+      closeAsk();
+      if (cb) cb(v);
+    }
+
+    function askConfirm(text, onYes) {
+      confirmCb = onYes;
+      document.getElementById('confirm-text').textContent = text;
+      document.getElementById('confirm-modal').classList.add('open');
+    }
+
+    function closeConfirm() {
+      document.getElementById('confirm-modal').classList.remove('open');
+      confirmCb = null;
+    }
+
+    function submitConfirm() {
+      const cb = confirmCb;
+      closeConfirm();
+      if (cb) cb();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeOwnerModal(); closeAsk(); closeConfirm(); closeMobileMenu();
+      }
+      if (e.key === 'Enter' && !e.shiftKey && e.target && e.target.id === 'ask-input') {
+        e.preventDefault();
+        submitAsk();
+      }
+    });
+
+    document.addEventListener('click', e => {
+      const drawer = document.getElementById('mobile-drawer');
+      if (drawer.classList.contains('open') && !e.target.closest('#mobile-drawer') && !e.target.closest('#menu-btn')) closeMobileMenu();
+    });
+
+    /* ================= NAVIGATION ================= */
+    function navigateTo(view) {
+      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + view);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-tab, .mobile-nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === view);
+      });
+
+      closeMobileMenu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      triggerReveals();
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobile-drawer').classList.remove('open');
+      document.getElementById('menu-btn').setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleMobileMenu() {
+      const open = document.getElementById('mobile-drawer').classList.toggle('open');
+      document.getElementById('menu-btn').setAttribute('aria-expanded', String(open));
+    }
+
+    /* ================= LANGUAGE SWITCHER ================= */
+    function setLanguage(lang) {
+      currentLang = lang === 'sq' ? 'sq' : 'en';
+      try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+      document.getElementById('lang-en').classList.toggle('active', currentLang === 'en');
+      document.getElementById('lang-sq').classList.toggle('active', currentLang === 'sq');
+      document.documentElement.lang = currentLang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (I18N[currentLang][key] || I18N.en[key]) el.textContent = t(key);
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        el.placeholder = t(el.dataset.i18nPh);
+      });
+
+      renderStatusPill();
+      renderHeroAnnouncement();
+      renderLookbook();
+      renderServices();
+      renderSlots();
+      renderRetail();
+      updateBookingSummary();
+    }
+
+    function renderStatusPill() {
+      const dot = document.getElementById('status-dot');
+      const txt = document.getElementById('status-pill-text');
+      const custom = (state.hoursText || '').trim();
+      if (state.isOpen) {
+        dot.classList.remove('closed');
+        txt.textContent = custom ? `${custom.toUpperCase()} • FEHMI AGANI` : t('status_open');
+      } else {
+        dot.classList.add('closed');
+        txt.textContent = t('status_closed');
+      }
+      document.getElementById('studio-hours-text').textContent = custom || t('hours_default');
+    }
+
+    function renderHeroAnnouncement() {
+      const el = document.getElementById('hero-announcement');
+      el.textContent = state.heroAnnouncement || I18N[currentLang].hero_sub;
+    }
+
+    /* ================= LOOKBOOK ================= */
+    function filterLookbook(cat, btn) {
+      currentFilter = cat;
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderLookbook();
+    }
+
+    function renderLookbook() {
+      const grid = document.getElementById('lookbook-grid');
+      const filtered = currentFilter === 'all'
+        ? LOOKBOOK_ITEMS
+        : LOOKBOOK_ITEMS.filter(item => item.cat === currentFilter);
+
+      grid.innerHTML = filtered.map(item => {
+        const srv = state.services.find(s => s.id === item.serviceId);
+        if (!srv) return '';
+        return `
+        <article class="look-card">
+          <div class="look-visual-916 has-photo">
+            <span class="tag-pill" style="z-index:2;">${item.tag}</span>
+            <span class="look-price-badge" style="z-index:2;">€${srv.price}</span>
+            <img src="${item.img}" alt="${item.title}" loading="lazy" />
+          </div>
+          <div class="look-body">
+            <div>
+              <h3>${item.title}</h3>
+              <p>${currentLang === 'sq' ? item.descSq : item.descEn}</p>
+            </div>
+            <button class="btn-look-book" onclick="bookFromLookbook('${item.serviceId}')">
+              ${t('book_this_style')} • €${srv.price}
+            </button>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function bookFromLookbook(serviceId) {
+      if (state.services.some(s => s.id === serviceId)) selectedServiceId = serviceId;
+      renderServices();
+      updateBookingSummary();
+      navigateTo('booking');
+    }
+
+    /* ================= SERVICES & SLOTS ================= */
+    function renderServices() {
+      const list = document.getElementById('service-list');
+      list.innerHTML = state.services.map(srv => {
+        const isActive = srv.id === selectedServiceId;
+        const desc = currentLang === 'sq' ? (srv.descSq || srv.descEn) : srv.descEn;
+        const descField = currentLang === 'sq' ? 'descSq' : 'descEn';
+        return `
+          <div class="service-card ${isActive ? 'active' : ''}" onclick="selectService('${srv.id}')">
+            <div style="width:100%;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:14px;">
+                <div>
+                  <div class="service-name-row">
+                    <strong data-sname="${srv.id}">${escapeHtml(srv.name)}</strong>
+                    ${srv.popular ? `<span class="badge-pop">${t('popular_badge')}</span>` : ''}
+                  </div>
+                  <div class="service-desc" data-sdesc="${srv.id}">${escapeHtml(desc)}</div>
+                </div>
+                <div class="service-price" data-sprice="${srv.id}">€${srv.price}</div>
+              </div>
+              <div class="edit-controls" onclick="event.stopPropagation()">
+                <input class="edit-input" value="${escapeHtml(srv.name)}" onchange="updateServiceField('${srv.id}', 'name', this.value, this)" placeholder="Service name" />
+                <input class="edit-input" style="max-width:90px;" type="number" min="0" step="0.5" inputmode="decimal" value="${srv.price}" onchange="updateServiceField('${srv.id}', 'price', this.value, this)" placeholder="€" />
+                <input class="edit-input" style="flex-basis:100%;" value="${escapeHtml(desc)}" onchange="updateServiceField('${srv.id}', '${descField}', this.value, this)" placeholder="Description" />
+                <button class="btn-delete-srv" onclick="deleteService('${srv.id}')">${t('delete')}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectService(id) {
+      selectedServiceId = id;
+      renderServices();
+      updateBookingSummary();
+    }
+
+    function updateServiceField(id, field, value, inputEl) {
+      const srv = state.services.find(s => s.id === id);
+      if (!srv) return;
+      if (field === 'price') {
+        const n = Math.round(Number(value) * 100) / 100;
+        value = Number.isFinite(n) && n > 0 ? n : srv.price;
+        if (inputEl) inputEl.value = value;
+      } else {
+        value = String(value).trim();
+        if (!value) {
+          if (inputEl) inputEl.value = field === 'name' ? srv.name : (srv[field] || srv.descEn);
+          return;
+        }
+      }
+      srv[field] = value;
+      saveState(t('toast_service_updated'));
+
+      // Update text in place so the next field keeps focus
+      const q = a => document.querySelector(`[data-${a}="${id}"]`);
+      if (field === 'name' && q('sname')) q('sname').textContent = value;
+      if (field === 'price' && q('sprice')) q('sprice').textContent = '€' + value;
+      if ((field === 'descEn' || field === 'descSq') && q('sdesc')) q('sdesc').textContent = value;
+      renderLookbook();
+      updateBookingSummary();
+    }
+
+    function addNewService() {
+      const newId = 'srv-' + Date.now();
+      state.services.push({
+        id: newId,
+        name: t('new_service'),
+        price: 15,
+        popular: false,
+        descEn: I18N.en.new_service_desc,
+        descSq: I18N.sq.new_service_desc
+      });
+      selectedServiceId = newId;
+      saveState(t('toast_service_added'));
+      renderServices();
+      updateBookingSummary();
+    }
+
+    function deleteService(id) {
+      if (state.services.length <= 1) {
+        showToast(t('toast_keep_one'));
+        return;
+      }
+      state.services = state.services.filter(s => s.id !== id);
+      if (selectedServiceId === id) selectedServiceId = state.services[0].id;
+      saveState(t('toast_service_removed'));
+      renderServices();
+      renderLookbook();
+      updateBookingSummary();
+    }
+
+    function renderSlots() {
+      ensureValidTime();
+      const grid = document.getElementById('slots-grid');
+      const d = selectedDate();
+      grid.innerHTML = DEFAULT_SLOTS.map(slot => {
+        const booked = state.bookedSlots.includes(slot);
+        const past = !booked && isPastSlot(slot, d);
+        const blocked = booked || past;
+        const active = !blocked && selectedTime === slot;
+        const locked = blocked && !isEditMode;
+        return `
+          <button type="button" class="slot-btn ${booked ? 'booked' : ''} ${past ? 'past' : ''} ${active ? 'active' : ''}"
+            ${locked ? 'disabled' : ''} aria-pressed="${active}" onclick="handleSlotClick('${slot}')">
+            ${slot}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function handleSlotClick(slot) {
+      if (isEditMode) {
+        if (state.bookedSlots.includes(slot)) {
+          state.bookedSlots = state.bookedSlots.filter(s => s !== slot);
+        } else {
+          state.bookedSlots.push(slot);
+        }
+        saveState(t('toast_slot').replace('{slot}', slot));
+        renderSlots();
+        updateBookingSummary();
+        return;
+      }
+      if (isSlotUnavailable(slot, selectedDate())) return;
+      selectedTime = slot;
+      renderSlots();
+      updateBookingSummary();
+    }
+
+    function updateBookingSummary() {
+      const srv = state.services.find(s => s.id === selectedServiceId) || state.services[0];
+      const dateVal = selectedDate();
+      document.getElementById('sum-service-name').textContent = srv ? srv.name : '—';
+      document.getElementById('sum-datetime').textContent = selectedTime ? `${formatDate(dateVal)} • ${selectedTime}` : '—';
+      document.getElementById('sum-price').textContent = srv ? `€${srv.price}` : '€0';
+    }
+
+    function confirmViaWhatsApp() {
+      const srv = state.services.find(s => s.id === selectedServiceId) || state.services[0];
+      if (!srv) return;
+      const nameEl = document.getElementById('client-name');
+      const clientName = nameEl.value.trim();
+      if (!clientName) {
+        showToast(t('toast_need_name'));
+        nameEl.focus();
+        return;
+      }
+      ensureValidTime();
+      if (!selectedTime) {
+        showToast(t('toast_no_slots'));
+        return;
+      }
+      const dateText = formatDate(selectedDate());
+      const lines = currentLang === 'sq'
+        ? ['Përshëndetje Ervin! Dua të rezervoj një termin:', '',
+           `• Emri: ${clientName}`, `• Shërbimi: ${srv.name} (€${srv.price})`,
+           `• Data: ${dateText}`, `• Ora: ${selectedTime}`, '', 'A është i lirë ky orar?']
+        : ["Hey Ervin! I'd like to book an appointment:", '',
+           `• Name: ${clientName}`, `• Service: ${srv.name} (€${srv.price})`,
+           `• Date: ${dateText}`, `• Time: ${selectedTime}`, '', 'Is this slot available?'];
+      const url = 'https://wa.me/38348118911?text=' + encodeURIComponent(lines.join('\n'));
+      const w = window.open(url, '_blank');
+      if (!w) window.location.href = url;
+    }
+
+    /* ================= RETAIL ================= */
+    function renderRetail() {
+      const grid = document.getElementById('retail-grid');
+      grid.innerHTML = RETAIL_PRODUCTS.map(p => {
+        const waMsg = encodeURIComponent(
+          currentLang === 'sq'
+            ? `Përshëndetje Ervin! Desha të pyes për produktin: ${p.name}`
+            : `Hey Ervin! I'd like to ask about: ${p.name}`
+        );
+        return `
+          <div class="product-card">
+            <div>
+              <div class="product-visual" style="margin-bottom:14px; overflow:hidden; padding:0;">
+                <img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" />
+              </div>
+              <h3>${p.name}</h3>
+              <p>${currentLang === 'sq' ? p.descSq : p.descEn}</p>
+            </div>
+            <a href="https://wa.me/38348118911?text=${waMsg}" target="_blank" rel="noopener" class="btn-look-book" style="text-align:center;">
+              ${I18N[currentLang].inquire_wa}
+            </a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ================= OWNER CMS MODE ================= */
+    function openOwnerModal() {
+      document.getElementById('pin-input').value = '';
+      document.getElementById('pin-error').textContent = '';
+      document.getElementById('pin-modal').classList.add('open');
+      setTimeout(() => document.getElementById('pin-input').focus(), 100);
+    }
+
+    function closeOwnerModal() {
+      document.getElementById('pin-modal').classList.remove('open');
+    }
+
+    function verifyPin() {
+      const pin = document.getElementById('pin-input').value.trim();
+      if (pin === '1234') {
+        closeOwnerModal();
+        isEditMode = true;
+        document.body.classList.add('edit-mode-active');
+        renderSlots();
+        showToast(t('toast_unlocked'));
+      } else {
+        document.getElementById('pin-error').textContent = t('pin_wrong');
+      }
+    }
+
+    function exitEditMode() {
+      isEditMode = false;
+      document.body.classList.remove('edit-mode-active');
+      renderSlots();
+      saveState(t('toast_saved_all'));
+    }
+
+    function toggleShopStatus() {
+      state.isOpen = !state.isOpen;
+      renderStatusPill();
+      saveState(state.isOpen ? t('toast_open') : t('toast_closed'));
+    }
+
+    function promptEditHours() {
+      askText({
+        title: t('ask_hours_title'),
+        value: state.hoursText || t('hours_default'),
+        allowEmpty: false,
+        onSave: v => {
+          state.hoursText = (v === I18N.en.hours_default || v === I18N.sq.hours_default) ? '' : v;
+          renderStatusPill();
+          saveState(t('toast_hours'));
+        }
+      });
+    }
+
+    function promptEditAnnouncement() {
+      askText({
+        title: t('ask_hero_title'),
+        value: state.heroAnnouncement,
+        allowEmpty: true,
+        onSave: v => {
+          state.heroAnnouncement = v;
+          renderHeroAnnouncement();
+          saveState(t('toast_hero'));
+        }
+      });
+    }
+
+    function resetDefaults() {
+      askConfirm(t('reset_confirm'), () => {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        selectedServiceId = state.services[0].id;
+        selectedTime = null;
+        currentFilter = 'all';
+        document.querySelectorAll('.filter-pill').forEach((p, i) => p.classList.toggle('active', i === 0));
+        document.getElementById('booking-date').value = getToday();
+        document.getElementById('client-name').value = '';
+        renderStatusPill();
+        renderHeroAnnouncement();
+        renderLookbook();
+        renderServices();
+        renderSlots();
+        updateBookingSummary();
+        showToast(t('toast_defaults'));
+      });
+    }
+
+    /* ================= UTILITIES & SCROLL REVEAL ================= */
+    function getToday() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function triggerReveals() {
+      document.querySelectorAll('.page-view.active .reveal').forEach((el, idx) => {
+        setTimeout(() => el.classList.add('visible'), 120 * (idx + 1));
+      });
+    }
+
+    // INIT
+    const dateEl = document.getElementById('booking-date');
+    dateEl.value = getToday();
+    dateEl.min = getToday();
+
+    let savedLang = 'en';
+    try { savedLang = localStorage.getItem(LANG_KEY) === 'sq' ? 'sq' : 'en'; } catch (e) {}
+    selectedTime = null;
+    setLanguage(savedLang);   // renders status, hero, lookbook, services, slots, retail, summary
+    triggerReveals();
+  </script>
+</body>
+</html>
